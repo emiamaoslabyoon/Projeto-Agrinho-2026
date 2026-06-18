@@ -1,0 +1,101 @@
+/* Tablets (Telas maiores que 600px) */
+@media screen and (min-width: 600px) {
+    body {
+        background-color: #e3f2fd;
+    }
+
+    .container {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        flex: 1;
+    }
+}
+
+/* Desktops (Telas maiores que 1024px) */
+@media screen and (min-width: 1024px) {
+    body {
+        background-color: #e8f5e9;
+    }
+
+    .card {
+        padding: 40px;
+        border: 2px solid #4caf50;
+    }
+}
+/* Tablets (Telas maiores que 600px) */
+@media screen and (min-width: 600px) {
+    body {
+        background: linear-gradient(135deg, #d4fc79, #96e6a1);
+    }
+
+    .container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .card {
+        flex: 1;
+        background-color: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        color: #1f2d1f;
+    }
+}
+
+/* Desktops (Telas maiores que 1024px) */
+@media screen and (min-width: 1024px) {
+    body {
+        background: linear-gradient(135deg, #96e6a1, #56ab2f);
+    }
+
+    .card {
+        padding: 40px;
+        border: 2px solid #2e7d32;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+}
+/* ESTILO PADRÃO DOS CARDS */
+.card {
+    padding: 2.5rem;          /* espaço interno */
+    border: 2px solid #4caf50; /* borda verde */
+    border-radius: 10px;       /* cantos arredondados */
+    background-color: rgba(255,255,255,0.95); /* fundo branco translúcido */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);    /* sombra suave */
+    color: #1f2d1f;           /* texto verde escuro */
+}
+
+/* MEDIA QUERIES PARA RESPONSIVIDADE */
+@media screen and (min-width: 600px) {
+    .card {
+        flex: 1;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .card {
+        padding: 40px;
+        border: 2px solid #2e7d32;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        transition: 0.3s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+}

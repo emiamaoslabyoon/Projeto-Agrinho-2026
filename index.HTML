@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cidades Verdes Inteligentes</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7f4;
+    padding: 20px;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* NAVBAR (Estilo Miku Layout) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    position: sticky;
+    top: 20px;
+    z-index: 100;
+}
+
+.navbar-left {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: none;
+    background: #e8f5e9;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon.plus {
+    background: #81c784;
+    color: white;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.btn-icon.plus:hover {
+    background: #2e7d32;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu div {
+    cursor: pointer;
+    font-weight: bold;
+    color: #666;
+    padding-bottom: 5px;
+    transition: 0.2s;
+}
+
+.menu div:hover, .menu div.active {
+    color: #2e7d32;
+}
+
+.menu div.active {
+    border-bottom: 2px solid #2e7d32;
+}
+
+.login {
+    background: none;
+    border: 2px solid #2e7d32;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 10px;
+    transition: 0.2s;
+}
+
+.login:hover {
+    background: #e8f5e9;
+}
+
+.signup {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.signup:hover {
+    background: #1b5e20;
+}
+
+/* HERO */
+.hero {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #c8e6c9, #81c784);
+    color: #1b5e20;
+    padding: 40px;
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+}
+
+.hero-text {
+    flex: 1;
+    z-index: 2;
+    max-width: 65%;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #2e7d32;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.hero button {
+    background: transparent;
+    color: #1b5e20;
+    border: none;
+    border-bottom: 2px solid #1b5e20;
+    padding-bottom: 2px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.hero button:hover {
+    color: #000;
+    border-bottom-color: #000;
+}
+
+.hero-decor {
+    position: absolute;
+    right: 40px;
+    bottom: 10px;
+    font-size: 120px;
+    opacity: 0.4;
+    user-select: none;
+}
+
+#heroInfo {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 20px;
+    border-radius: 20px;
+    color: #1b5e20;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* QUAD QUADRUPOLO GRID (Proporções exatas da imagem) */
+.grid-layout {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 2.5fr 2fr 1fr 3fr;
+    gap: 20px;
+}
+
+.section-card {
+    background: white;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.section-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* COLUNA 1: TOPICS */
+.cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card {
+    background: #f1f8e9;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #dcedc8;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    background: #c8e6c9;
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.card h4 {
+    color: #33691e;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.card p {
+    font-size: 0.8rem;
+    color: #558b2f;
+}
+
+/* COLUNA 2: RECENT SEARCH */
+.search-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tag {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    text-align: left;
+    width: 100%;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.tag:hover { background: #c8e6c9; }
+.tag.active-tag { background: #81c784; color: white; }
+.tag.dark-tag { background: #37474f; color: white; }
+.tag.dark-tag:hover { background: #263238; }
+.tag.white-tag { background: #fff; border: 1px solid #e0e0e0; color: #666; }
+.tag.white-tag:hover { background: #f5f5f5; }
+
+/* COLUNA 3: WIDGETS DELETÁVEIS */
+.widgets-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.widget-item {
+    background: white;
+    border-radius: 20px;
+    padding: 15px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    height: 90px;
+    transition: 0.3s;
+}
+
+.close-btn {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    background: #37474f;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.close-btn:hover {
+    background: #e53935;
+}
+
+/* COLUNA 4: FEED / INFO ROWS */
+#news {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.post {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    border-left: 5px solid #2e7d32;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.post-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #81c784;
+    min-width: 50px;
+    line-height: 1;
+}
+
+.post-content {
+    flex: 1;
+}
+
+.post h2 {
+    font-size: 1.2rem;
+    color: #1b5e20;
+    margin-bottom: 5px;
+}
+
+.post h4 {
+    font-size: 0.95rem;
+    color: #757575;
+    margin-bottom: 12px;
+}
+
+.post p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #424242;
+    text-align: justify;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:1024px){
+    .grid-layout { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:600px){
+    .grid-layout { grid-template-columns: 1fr; }
+    .hero { flex-direction: column; text-align: center; }
+    .hero-text { max-width: 100%; }
+    .hero-decor { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <button class="btn-icon">🌿</button>
+            <button class="btn-icon plus" onclick="adicionarNovoWidget()">+</button>
+        </div>
+
+        <div class="menu">
+            <div id="nav-home" onclick="irPara('home')" class="active">Home</div>
+            <div id="nav-info" onclick="irPara('info')">Search</div>
+            <div id="nav-news" onclick="irPara('news')">Message</div>
+        </div>
+
+        <div>
+            <button class="login" onclick="executarLogin()">Login</button>
+            <button class="signup" onclick="executarCadastro()">Sign Up</button>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Cidades Verdes 🌱</h1>
+            <p>O avanço da tecnologia e o planejamento ecológico se unem para transformar os centros urbanos modernos no futuro do planeta sustentável.</p>
+            <button id="readMoreBtn" onclick="saibaMais()">Read More</button>
+            <div id="heroInfo"></div>
+        </div>
+        <div class="hero-decor">🌲</div>
+    </section>
+
+    <!-- GRID PRINCIPAL DE 4 COLUNAS -->
+    <div class="grid-layout" id="info">
+
+        <!-- COLUNA 1 -->
+        <section class="section-card">
+            <h3>Topics &gt;</h3>
+            <div class="cards-grid">
+                <div class="card" onclick="criarPost(0)">
+                    <h2>🌱</h2>
+                    <h4>Vantagens</h4>
+                    <p>Benefícios urbanos e microclimas.</p>
+                </div>
+                <div class="card" onclick="criarPost(1)">
+                    <h2>⚙️</h2>
+                    <h4>Funcionamento</h4>
+                    <p>Sensores IoT e automação.</p>
+                </div>
+                <div class="card" onclick="criarPost(2)">
+                    <h2>🌍</h2>
+                    <h4>Impacto</h4>
+                    <p>Efeitos positivos no planeta.</p>
+                </div>
+                <div class="card" onclick="criarPost(3)">
+                    <h2>🌿</h2>
+                    <h4>Sustentabilidade</h4>
+                    <p>Economia circular urbana.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLUNA 2 -->
+        <section class="section-card">
+            <h3>Recent Search</h3>
+            <div class="search-tags">
+                <button class="tag" onclick="criarPost(0)">🔍 Urban Agriculture</button>
+                <button class="tag" onclick="criarPost(1)">🔍 Smart Sensors</button>
+                <button class="tag active-tag" onclick="criarPost(2)">🔍 Eco Impact 2026</button>
+                <button class="tag dark-tag" onclick="criarPost(3)">🔍 Sustainability Hub</button>
+                <button class="tag white-tag" onclick="criarPost(4)">🔍 Green Roof Tech</button>
+            </div>
+        </section>
+
+        <!-- COLUNA 3 -->
+        <section class="widgets-column" id="widgetsContainer">
+            <div class="widget-item" id="widget1">
+                <button class="close-btn" onclick="fecharWidget('widget1')">×</button>
+                🌱
+            </div>
+            <div class="widget-item" id="widget2">
+                <button class="close-btn" onclick="fecharWidget('widget2')">×</button>
+                ☀️
+            </div>
+        </section>
+
+        <!-- COLUNA 4 -->
+        <section id="news">
+
+            <div class="post">
+
+                <div class="post-number">01</div>
+
+                <div class="post-content">
+                    <h2>Central de Inteligência Ecológica</h2>
+
+                    <h4>
+                        Selecione um tópico para visualizar
+                        informações detalhadas.
+                    </h4>
+
+                    <p>
+                        O ecossistema das cidades verdes utiliza
+                        inteligência artificial, sensores urbanos e
+                        planejamento sustentável para melhorar a
+                        qualidade de vida da população.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script>
+
+const dados = [
+
+{
+numero:"01",
+titulo:"Vantagens",
+subtitulo:"Benefícios urbanos",
+texto:"A agricultura urbana melhora a qualidade do ar, reduz ilhas de calor e aproxima a produção de alimentos da população."
+},
+
+{
+numero:"02",
+titulo:"Funcionamento",
+subtitulo:"Sensores e automação",
+texto:"Sensores inteligentes monitoram umidade, temperatura e irrigação para otimizar o crescimento das plantas."
+},
+
+{
+numero:"03",
+titulo:"Impacto Ambiental",
+subtitulo:"Menos poluição",
+texto:"O aumento das áreas verdes ajuda na captura de carbono e melhora a qualidade do ar."
+},
+
+{
+numero:"04",
+titulo:"Sustentabilidade",
+subtitulo:"Economia circular",
+texto:"As cidades verdes incentivam reaproveitamento de recursos e redução de desperdícios."
+},
+
+{
+numero:"05",
+titulo:"Green Roof Tech",
+subtitulo:"Telhados Verdes",
+texto:"Telhados verdes ajudam no controle térmico dos edifícios e na retenção da água da chuva."
+}
+
+];
+
+function irPara(id){
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function executarLogin(){
+    alert("🔐 Login em desenvolvimento!");
+}
+
+function executarCadastro(){
+    alert("📝 Cadastro em desenvolvimento!");
+}
+
+function saibaMais(){
+
+    const info = document.getElementById("heroInfo");
+
+    if(info.style.display === "block"){
+        info.style.display = "none";
+        return;
+    }
+
+    info.style.display = "block";
+
+    info.innerHTML = `
+        As cidades verdes unem tecnologia,
+        sustentabilidade e planejamento urbano
+        para melhorar a qualidade de vida das pessoas.
+    `;
+}
+
+function criarPost(indice){
+
+    const noticia = dados[indice];
+
+    document.getElementById("news").innerHTML = `
+
+    <div class="post">
+
+        <div class="post-number">
+            ${noticia.numero}
+        </div>
+
+        <div class="post-content">
+
+            <h2>${noticia.titulo}</h2>
+
+            <h4>${noticia.subtitulo}</h4>
+
+            <p>${noticia.texto}</p>
+
+        </div>
+
+    </div>
+
+    `;
+}
+
+function fecharWidget(id){
+
+    const widget = document.getElementById(id);
+
+    if(widget){
+        widget.remove();
+    }
+}
+
+function adicionarNovoWidget(){
+
+    const emojis = [
+        "🌳",
+        "💧",
+        "🔋",
+        "🚲",
+        "🌎"
+    ];
+
+    const emoji =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+    const novo = document.createElement("div");
+
+    novo.className = "widget-item";
+
+    novo.innerHTML = `
+        <button
+            class="close-btn"
+            onclick="this.parentElement.remove()">
+            ×
+        </button>
+        ${emoji}
+    `;
+
+    document
+        .getElementById("widgetsContainer")
+        .appendChild(novo);
+}
+
+</script>
+
+</body>
+</html>
+<footer style="
+    margin-top: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+">
+
+    <h3>🌱 Cidades Verdes Inteligentes</h3>
+
+    <p>
+        Projeto desenvolvido com o objetivo de apresentar
+        soluções sustentáveis para cidades do futuro.
+    </p>
+
+    <br>
+
+    <p><b>Desenvolvido por:</b> Emillym Isabelle</p>
+
+    <p><b>Contato:</b> emillym@email.com</p>
+
+    <p><b>Ano:</b> 2026</p>
+<!-- CÓDIGO DE ACESSIBILIDADE ATUALIZADO PARA COLAR NO FINAL -->
+<style>
+  :root { --main-font-size: 100%; }
+  
+  /* Força o corpo do site a usar a variável */
+  body { font-size: var(--main-font-size) !important; transition: filter 0.2s, font-size 0.2s; }
+  
+  /* MÁGICA: Faz com que TODOS os textos de títulos, caixas e parágrafos aumentem proporcionalmente */
+  body, h1, h2, h3, h4, p, div, button, .card p, .card h4, .post p, .tag { 
+    font-size: calc(initial * (var(--main-font-size) / 100)) !important; 
+  }
+  
+  .navbar-left { position: relative; }
+  .accessibility-bar { display: flex; gap: 5px; margin-right: 10px; border-right: 2px solid #e0e0e0; padding-right: 10px; }
+</style>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const navLeft = document.querySelector('.navbar-left');
+    if (navLeft) {
+      const bar = document.createElement('div');
+      bar.className = 'accessibility-bar';
+      bar.innerHTML = `
+        <button class="btn-icon" id="font-increase" title="Aumentar Letra">A+</button>
+        <button class="btn-icon" id="font-decrease" title="Diminuir Letra">A-</button>
+        <button class="btn-icon" id="brightness-increase" title="Aumentar Brilho">☀️+</button>
+        <button class="btn-icon" id="brightness-decrease" title="Diminuir Brilho">☀️-</button>
+      `;
+      navLeft.insertBefore(bar, navLeft.firstChild);
+      configurarAcessibilidade();
+    }
+  });
+
+  function configurarAcessibilidade() {
+    let fontSize = 100;
+    let brightness = 100;
+    const root = document.documentElement;
+    const body = document.body;
+
+    document.getElementById('font-increase').addEventListener('click', () => {
+      if (fontSize < 150) { 
+        fontSize += 10; 
+        root.style.setProperty('--main-font-size', `${fontSize}%`);
+        // Altera o zoom do body para que caixas e textos subam juntos
+        body.style.zoom = `${fontSize}%`;
+      }
+    });
+    
+    document.getElementById('font-decrease').addEventListener('click', () => {
+      if (fontSize > 80) { 
+        fontSize -= 10; 
+        root.style.setProperty('--main-font-size', `${fontSize}%`);
+        body.style.zoom = `${fontSize}%`;
+      }
+    });
+    
+    document.getElementById('brightness-increase').addEventListener('click', () => {
+      if (brightness < 130) { brightness += 10; body.style.filter = `brightness(${brightness}%)`; }
+    });
+    document.getElementById('brightness-decrease').addEventListener('click', () => {
+      if (brightness > 60) { brightness -= 10; body.style.filter = `brightness(${brightness}%)`; }
+    });
+  }
+</script>
